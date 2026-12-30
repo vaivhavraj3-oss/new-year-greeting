@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;padding:20px;
+display:flex;align-items:center;justify-content:center;
+font-family:Arial,sans-serif;color:white;
+background:radial-gradient(circle at top,#35466f,#090e20);
+}
+.card{
+width:100%;max-width:420px;text-align:center;
+padding:25px 20px;border:1px solid #e5bd69;
+border-radius:22px;background:#111a30;
+box-shadow:0 0 30px #e5bd6944;
+}
+h1{color:#f8d77d;font-size:34px}
+.year{font-size:58px;color:#f8d77d;font-weight:bold}
+input{
+width:100%;padding:14px;margin:8px 0;
+border:1px solid #c9a85c;border-radius:10px;
+font-size:16px;
+}
+button{
+width:100%;padding:14px;margin-top:12px;
+border:0;border-radius:10px;background:#e5bd69;
+color:#17172a;font-size:16px;font-weight:bold;
+}
+.fire{font-size:35px;margin:15px}
+#result{display:none}
+#linkBox{overflow-wrap:anywhere;font-size:12px;color:#f8d77d}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="fire">🎆 ✨ 🎇</div>
+<h1>HAPPY NEW YEAR</h1>
+<div class="year">2027</div>
+<p>Make someone's New Year special ❤️</p>
+
+<div id="form">
+<input id="sender" placeholder="Your Name (From)">
+<input id="receiver" placeholder="Friend's Name (To)">
+<button onclick="generate()">CREATE GREETING ✨</button>
+</div>
+
+<div id="result">
+<h2>Dear <span id="toName"></span> ❤️</h2>
+<p>Wishes from <b id="fromName"></b></p>
+<p>May this New Year bring happiness, success and beautiful memories!</p>
+<div class="fire">🎆 🎉 🥳</div>
+<h2>HAPPY NEW YEAR 2027!</h2>
+<button onclick="share()">SHARE ON WHATSAPP</button>
+<button onclick="editNames()">CHANGE NAMES</button>
+<div id="linkBox"></div>
+</div>
+</div>
+
+<script>
+const sender=document.getElementById("sender");
+const receiver=document.getElementById("receiver");
+const form=document.getElementById("form");
+const result=document.getElementById("result");
+let shareLink="";
+
+function showGreeting(from,to){
+document.getElementById("fromName").textContent=from;
+document.getElementById("toName").textContent=to;
+form.style.display="none";
+result.style.display="block";
+
+const url=new URL(window.location.href);
+url.searchParams.set("from",from);
+url.searchParams.set("to",to);
+shareLink=url.toString();
+document.getElementById("linkBox").textContent=shareLink;
+}
+
+function generate(){
+const from=sender.value.trim();
+const to=receiver.value.trim();
+if(!from||!to){
+alert("Please enter both names!");
+return;
+}
+showGreeting(from,to);
+history.replaceState({},"",shareLink);
+}
+
+function editNames(){
+result.style.display="none";
+form.style.display="block";
+sender.value=document.getElementById("fromName").textContent;
+receiver.value=document.getElementById("toName").textContent;
+}
+
+function share(){
+const message="🎆 Happy New Year 2027! 🎉\n"+shareLink;
+window.open("https://wa.me/?text="+encodeURIComponent(message),"_blank");
+}
+
+const params=new URLSearchParams(window.location.search);
+const from=params.get("from");
+const to=params.get("to");
+if(from&&to)showGreeting(from,to);
+</script>
+</body>
+</html>
